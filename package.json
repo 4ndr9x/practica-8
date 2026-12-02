@@ -1,0 +1,16 @@
+{
+  "name": "practica-6-api-productos",
+  "version": "1.0.0",
+  "description": "Práctica 6 - API REST de productos con Express (completar POST, PUT y DELETE)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^4.21.2",
+    "gitignore": "^0.7.0",
+    "mongoose": "^9.13.0"
+  }
+}
