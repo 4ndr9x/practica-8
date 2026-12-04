@@ -1,5 +1,6 @@
 require('dotenv').config()
 
+// Importaciones
 const express = require('express')
 const app = express()
 const {conectarDB} = require('./config/db')
@@ -8,7 +9,7 @@ const {conectarDB} = require('./config/db')
 // PRÁCTICA 8
 // ============================================================
 
-// Exportaciones y conexiones
+// Implementaciones de las rutas
 app.use(express.json())
 app.use('/productos', require('./routes/productoRoutes'))
 app.use('/auth', require('./routes/authRoutes'))
