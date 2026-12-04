@@ -38,5 +38,10 @@ usuarioSchema.methods.compararPassword = function (passwordRecibida) {
     return bcrypt.compare(passwordRecibida, this.password)
 }
 
+usuarioSchema.methods.toJSON = function () {
+    const {password, ...usuario } = this.toObject();
+    return usuario;
+};
+
 const Usuario = mongoose.model('Usuario', usuarioSchema)
 module.exports = Usuario

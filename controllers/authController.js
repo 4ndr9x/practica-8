@@ -17,7 +17,7 @@ const registro = async (req, res) => {
 
         res.status(201).json({ // Si todo estaba en orden, se crea el usuario.
             mensaje: "Usuario registrado correctamente",
-            usuario: {usuarioCreado}
+            usuario: usuarioCreado
         })
 
     } catch (error) { // Si sucede cualquier cosa, retornamos el codigo de error correspondiente.
