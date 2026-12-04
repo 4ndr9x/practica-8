@@ -10,12 +10,12 @@ const {
 } = require('../controllers/productoController')
 
 // Rutas publicas
-router.get("/productos", obtenerProductos)
-router.get("/productos/:id", obtenerProducto)
+router.get("/", obtenerProductos)
+router.get("/:id", obtenerProducto)
 
 // Rutas privadas
-router.post("/productos", verificarToken, crearProducto)
-router.put("/productos/:id", verificarToken, actualizarProducto)
-router.delete("/productos/:id", verificarToken, eliminarProducto)
+router.post("/", verificarToken, crearProducto)
+router.put("/:id", verificarToken, actualizarProducto)
+router.delete("/:id", verificarToken, eliminarProducto)
 
 module.exports = router
