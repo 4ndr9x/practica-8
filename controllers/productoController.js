@@ -20,7 +20,7 @@ const manejarError = (error, res, mensaje) => {
     const detallesErrores = [];
     if (error instanceof mongoose.Error.ValidationError) { // Mostramos en caso de que suceda algun error en la DB, que errores ocurrieron
         
-        Object.values(error.errors).map(e => e.message)
+        detallesErrores.push(...Object.values(error.errors).map(e => e.message))
 
     } else if (error instanceof mongoose.Error.CastError) { // Este es en caso de que suceda algun error con el ID al buscar en la DB
     
@@ -54,7 +54,7 @@ const obtenerProducto = async (req, res) => {
 
     const id = req.params.id; // La validacion la se la delegamos al metodo hecho para eso
 
-    const validacionId = idValido(id)
+    const validacionId = idValido(id, res)
 
     if (!validacionId) {
         return;
@@ -110,7 +110,7 @@ const crearProducto = async (req, res) => {
 const actualizarProducto = async(req, res) => {
     const id = req.params.id; // La validacion la se la delegamos al middleware
 
-    const validacionId = idValido(id)
+    const validacionId = idValido(id, res)
 
     if (!validacionId) { // Validamos el formato del ID
         return;
@@ -152,7 +152,7 @@ const eliminarProducto = async(req, res) => {
 
     const id = req.params.id; // La validacion la se la delegamos al middleware
 
-    const validacionId = idValido(id)
+    const validacionId = idValido(id, res)
 
     if (!validacionId) { // Validamos el formato del ID
         return;
