@@ -1,4 +1,4 @@
-const mongoose = required('mongoose')
+const mongoose = require('mongoose')
 
 const conectarDB = async () => {
 
@@ -12,4 +12,6 @@ const conectarDB = async () => {
     }
 }
 
-module.exports = conectarDB
+module.exports = {
+    conectarDB
+}
