@@ -15,7 +15,7 @@ const idValido = (id, res) => {
     return true // Si no, retornamos true
 }
 
-const manejarError = (error, res, mensaje) => {
+const manejarError = (error, res, mensaje) => { // Metodo auxiliar para normalizar y controlar los errores.
 
     const detallesErrores = [];
     if (error instanceof mongoose.Error.ValidationError) { // Mostramos en caso de que suceda algun error en la DB, que errores ocurrieron
@@ -44,7 +44,7 @@ const obtenerProductos = async (req, res) => {
         const productos = await Producto.find().sort({creadoEn: -1}); // Ordenamos los productos buscados de manera descendente (En base al campo de la fecha)
         res.json(productos);
 
-    } catch (error) {
+    } catch (error) { // Si sucede cualquier cosa, le enviamos todo para que el metodo resuelva.
         manejarError(error, res, "Error consultado los productos.")
     }
 }
@@ -52,9 +52,9 @@ const obtenerProductos = async (req, res) => {
 // GET - Obtener un producto por id (Ruta publica)
 const obtenerProducto = async (req, res) => {
 
-    const id = req.params.id; // La validacion la se la delegamos al metodo hecho para eso
+    const id = req.params.id; 
 
-    const validacionId = idValido(id, res)
+    const validacionId = idValido(id, res) // La validacion del ID se la delegamos al metodo hecho para eso.
 
     if (!validacionId) {
         return;

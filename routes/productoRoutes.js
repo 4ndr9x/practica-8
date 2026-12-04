@@ -7,10 +7,10 @@ const {
     crearProducto, 
     actualizarProducto,
     eliminarProducto
-} = require('../controllers/productoController')
+} = require('../controllers/productoController') // Exportamos todos los metodos que implementamos en el controlador.
 
 // Rutas publicas
-router.get("/", obtenerProductos)
+router.get("/", obtenerProductos) // Y los pasamos como parametro.
 router.get("/:id", obtenerProducto)
 
 // Rutas privadas

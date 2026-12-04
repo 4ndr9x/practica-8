@@ -27,7 +27,7 @@ const verificarToken = async (req, res, next) => {
         next();
 
     } catch (error) {
-        // Si por cualquier circunstancia el .verify fallo, manejamos de manera
+        // Si por cualquier circunstancia el .verify falla, manejamos de manera
         // controlada la respuesta a la peticion.
         return res.status(401).json({
         mensaje: 'Token no valido o expirado.'
