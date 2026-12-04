@@ -17,20 +17,6 @@ mongoose.connect(process.env.MONGODB_URI)
 
 app.use(express.json())
 
-// "Middleware" para extraer el ID
-
-function ValidarId(req, res, next) {
-
-    const id = req.params.id;
-    
-    if (!mongoose.isObjectIdOrHexString(id)) { // Validamos que la ID sea de un formato valido.
-
-        return res.status(400).json({ mensaje: 'El ID del producto es invalido.' })
-    }
-
-    next(); // Dejamos que express siga su curso
-}
-
 // GET - Listar todos los productos
 app.get('/productos', async (req, res) => {
 
