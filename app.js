@@ -9,7 +9,7 @@ const {conectarDB} = require('./config/db')
 // ============================================================
 
 // Exportaciones y conexiones
-app.use(express.json)
+app.use(express.json())
 app.use('/productos', require('./routes/productoRoutes'))
 app.use('/auth', require('./routes/authRoutes'))
 
